@@ -1,0 +1,14 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: S3 bucket for homelab backups
+Resources:
+  S3BackupBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: homelab-backups-zmw85-click
+      LifecycleConfiguration:
+        Rules:
+          - Id: GitRepositoryRule
+            Status: Enabled
+            Prefix: "git/"
+            ExpirationInDays: 5
+

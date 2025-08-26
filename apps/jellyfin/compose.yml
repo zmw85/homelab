@@ -1,0 +1,14 @@
+---
+version: "2.1"
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:10
+    container_name: jellyfin
+    # network_mode: host
+    ports:
+      - 8096:8096
+    volumes:
+      - /home/zmw85/apps/jellyfin/config:/config
+      - /home/zmw85/apps/jellyfin/cache:/cache
+      - /mnt/truenas/.house:/media/house
+    restart: unless-stopped

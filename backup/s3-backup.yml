@@ -7,8 +7,41 @@ Resources:
       BucketName: homelab-backups-zmw85-click
       LifecycleConfiguration:
         Rules:
-          - Id: GitRepositoryRule
+          - Id: AllExpiryRule
             Status: Enabled
-            Prefix: "git/"
-            ExpirationInDays: 5
+            ExpirationInDays: 30
+          - Id: GiteaExpiryRule
+            Status: Enabled
+            Prefix: "apps/gitea/"
+            ExpirationInDays: 7
+  BackupUser:
+    Type: AWS::IAM::User
+    Properties:
+      UserName: zmw85-click-backup-user
+      Policies:
+        - PolicyName: S3BackupPolicy
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - s3:ListObjectsV2
+                  - s3:GetObject
+                  - s3:PutObject
+                  - s3:ListBucket
+                Resource: 
+                  - !Sub "arn:aws:s3:::${S3BackupBucket}"
+                  - !Sub "arn:aws:s3:::${S3BackupBucket}/*"
+  BackupUserAccessKey:
+    Type: AWS::IAM::AccessKey
+    Properties:
+      UserName: !Ref BackupUser
+      Serial: 1
 
+Outputs:
+  BackupUserAccessKey:
+    Description: Access key for backup user
+    Value: !Ref BackupUserAccessKey
+  BackupUserSecretKey:
+    Description: Secret key for backup user
+    Value: !GetAtt BackupUserAccessKey.SecretAccessKey

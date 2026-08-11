@@ -82,7 +82,7 @@ cleanup() {
 # Pre-flight checks
 # ---------------------------------------------------------------------------
 require_cmd docker
-require_cmd aws
+require_cmd /usr/local/bin/aws
 
 DATE="$(date +%Y-%m-%d)"
 ARCHIVE_NAME="${DATE}.tar.gz"
@@ -101,7 +101,7 @@ DATA_DIR="${COMPOSE_DIR}/data"
 
 # Verify S3 access before stopping Gitea
 log "Verifying S3 access to s3://${S3_BUCKET}..."
-aws s3 ls "s3://${S3_BUCKET}" > /dev/null \
+/usr/local/bin/aws s3 ls "s3://${S3_BUCKET}" > /dev/null \
     || die "Cannot access s3://${S3_BUCKET}. Check your AWS credentials and bucket name."
 
 # Detect actual db container id
@@ -164,7 +164,7 @@ S3 location:  ${S3_DEST}
 
 ## Download backup from S3
 \`\`\`bash
-aws s3 cp ${S3_DEST} ./${ARCHIVE_NAME}
+/usr/local/bin/aws s3 cp ${S3_DEST} ./${ARCHIVE_NAME}
 tar -xzf ${ARCHIVE_NAME}
 cd ${DATE}/
 \`\`\`
@@ -227,7 +227,7 @@ log "Archive created: ${ARCHIVE_PATH} ($(du -sh "$ARCHIVE_PATH" | cut -f1))"
 # ---------------------------------------------------------------------------
 log "Uploading ${ARCHIVE_NAME} to ${S3_DEST} ..."
 
-aws s3 cp "$ARCHIVE_PATH" "$S3_DEST"
+/usr/local/bin/aws s3 cp "$ARCHIVE_PATH" "$S3_DEST"
 
 log "Upload complete."
 

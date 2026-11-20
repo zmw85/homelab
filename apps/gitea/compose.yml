@@ -6,7 +6,7 @@ networks:
 
 services:
   server:
-    image: docker.gitea.com/gitea:1.24.0
+    image: docker.gitea.com/gitea:28.4.0
     container_name: gitea
     environment:
       - USER_UID=1000
@@ -30,7 +30,7 @@ services:
       - db
 
   db:
-    image: docker.io/library/postgres:17
+    image: docker.io/library/postgres:18
     restart: always
     environment:
       - POSTGRES_USER=gitea
@@ -39,4 +39,4 @@ services:
     networks:
       - gitea
     volumes:
-      - ./postgres:/var/lib/postgresql/data
+      - ./pgdata18:/var/lib/postgresql
